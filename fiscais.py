@@ -13,10 +13,15 @@ from flask import Flask
 import os
 from datetime import datetime
 import gspread
-from oauth2client.service_account import ServiceAccountCredentials
+from google.oauth2.service_account import Credentials
 import json
 
 app = Flask(__name__)
+
+
+@app.route('/healthz')
+def healthz():
+    return {"status": "ok"}, 200
 
 @app.route('/')
 def mapa():
@@ -27,10 +32,10 @@ def mapa():
 
         if creds_dict:
             # Se a variável de ambiente existe, usa ela
-            creds = ServiceAccountCredentials.from_json_keyfile_dict(json.loads(creds_dict), scope)
+            creds = Credentials.from_service_account_info(json.loads(creds_dict), scopes=scope)
         else:
             # Caso contrário, usa o arquivo local (para testes locais)
-            creds = ServiceAccountCredentials.from_json_keyfile_name('credentials.json', scope)
+            creds = Credentials.from_service_account_file('credentials.json', scopes=scope)
 
         client = gspread.authorize(creds)
 

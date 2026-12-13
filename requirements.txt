@@ -1,7 +1,7 @@
-flask
-folium
-pandas
-gunicorn
-openpyxl
-gspread
-oauth2client
+Flask>=3.0,<4
+folium>=0.16,<1
+pandas>=2.2,<3
+gunicorn>=23,<24
+openpyxl>=3.1,<4
+gspread>=6,<7
+google-auth>=2.29,<3
